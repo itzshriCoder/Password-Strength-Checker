@@ -1,0 +1,1761 @@
+/* =====================================================
+   PasswordShield Pro - Checker Page
+===================================================== */
+
+/* ==========================
+        RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ==========================
+        BODY
+========================== */
+
+body{
+    background:linear-gradient(135deg,#071326,#10264d,#2563eb);
+    min-height:100vh;
+    color:#fff;
+}
+
+/* ==========================
+        NAVBAR
+========================== */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:32px;
+    font-weight:700;
+}
+
+.logo i{
+    color:#38bdf8;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:36px;
+    font-weight:800;
+    color:#ffffff;
+}
+
+.logo i{
+    color:#38bdf8;
+}
+.footer-logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+
+    font-size:42px;
+    font-weight:800;
+
+    color:#ffffff;
+
+    margin-bottom:20px;
+}
+
+.footer-logo i{
+    color:#38bdf8;
+}
+.source-link a{
+    color:#38bdf8;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.source-link a:hover{
+    color:#7dd3fc;
+    text-decoration:underline;
+}
+.back-link{
+    color:#38bdf8;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.back-link:visited{
+    color:#38bdf8;
+}
+a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+a:visited{
+    color:#38bdf8;
+}
+
+a:hover{
+    color:#7dd3fc;
+    text-decoration:underline;
+}
+.back-link:hover{
+    color:#7dd3fc;
+    text-decoration:underline;
+}
+.source-link a:visited{
+    color:#38bdf8;
+}
+.footer-logo span{
+    color:#38bdf8;
+    opacity:1;
+}
+.logo span{
+    color:#38bdf8;
+    font-weight:800;
+    opacity:1;
+}
+
+.navbar ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.navbar a:hover{
+    color:#38bdf8;
+}
+
+/* ==========================
+        CONTAINER
+========================== */
+
+
+
+@keyframes popup{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px) scale(.9);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+/* ==========================
+        CARD
+========================== */
+.card{
+
+    width:100%;
+    max-width:760px;
+
+    padding:30px;
+
+    margin:0 auto;
+
+    border-radius:24px;
+
+    background:rgba(15,23,42,.75);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+
+        0 25px 70px rgba(0,0,0,.45),
+
+        0 0 50px rgba(37,99,235,.25);
+
+}
+input:focus{
+
+    box-shadow:0 0 20px rgba(56,189,248,.7);
+
+    border-color:#38bdf8;
+
+}
+
+.card h1{
+
+    text-align:center;
+
+    font-size:38px;
+
+    margin-bottom:15px;
+
+}
+
+.card>p{
+
+    text-align:center;
+
+    font-size:20px;
+
+    color:#dbeafe;
+
+    margin-bottom:35px;
+
+}
+/* ===========================
+   TITLE AREA
+=========================== */
+
+.title-area{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:8px 18px;
+
+    background:rgba(56,189,248,.15);
+
+    border:1px solid rgba(56,189,248,.35);
+
+    border-radius:30px;
+
+    color:#38bdf8;
+
+    font-size:14px;
+    font-weight:600;
+
+    margin-bottom:20px;
+}
+
+.title-area h1{
+    font-size:42px;
+    font-weight:800;
+    margin-bottom:12px;
+}
+
+.title-area p{
+    color:#cbd5e1;
+    font-size:17px;
+    line-height:1.6;
+}
+/* ===========================
+   TITLE HEADER
+=========================== */
+
+/* ===========================
+   TITLE HEADER
+=========================== */
+
+
+
+.title-header h1{
+    margin:0;
+    line-height:1.1;
+
+    font-size:48px;
+    font-weight:800;
+}
+.title-area p{
+
+    font-size:18px;
+
+    margin-top:10px;
+
+    margin-bottom:25px;
+
+}
+
+.title-text h1{
+    margin:0;
+    font-size:48px;
+    font-weight:800;
+    text-align:center;
+    line-height:1.2;
+}.title-logo{
+    width:80px;
+    height:80px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    flex-shrink:0;
+
+    border-radius:50%;
+    background:linear-gradient(135deg,#38bdf8,#2563eb);
+
+    box-shadow:
+        0 0 25px rgba(56,189,248,.6),
+        0 0 50px rgba(37,99,235,.3);
+}
+.title-logo i{
+    font-size:38px;
+    color:#fff;
+}
+/* ==========================
+        INPUT
+========================== */
+
+.input-box{
+
+    display:flex;
+
+    width:100%;
+
+    margin-bottom:15px;
+
+}
+
+.input-box input{
+
+    flex:1;
+
+    padding:13px;
+
+    font-size:17px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px 0 0 12px;
+
+}
+
+.input-box button{
+
+    width:65px;
+
+    border:none;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    border-radius:0 12px 12px 0;
+
+    transition:.3s;
+
+}
+
+.input-box button:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* ==========================
+        BUTTON
+========================== */
+
+#checkBtn{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#22c55e;
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    margin-bottom:18px;
+
+}
+
+#checkBtn:hover{
+
+    transform:translateY(-4px);
+
+    background:#16a34a;
+
+    box-shadow:0 15px 35px rgba(34,197,94,.45);
+
+}
+
+/* ==========================
+        PROGRESS BAR
+========================== */
+
+.progress{
+
+    width:100%;
+
+    height:14px;
+
+    background:rgba(255,255,255,.18);
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    margin-bottom:12px;
+
+}
+.progress-bar{
+
+    width:0;
+
+    height:100%;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+        90deg,
+        #22c55e,
+        #38bdf8
+    );
+
+    transition:.6s;
+
+}
+
+#strength{
+
+    text-align:center;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+/* ==========================
+        DASHBOARD
+========================== */
+
+.stats{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:15px;
+
+    margin-bottom:18px;
+
+}
+
+.stat-card{
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+    padding:24px;
+
+    min-height:210px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    transition:.35s;
+
+}
+.stat-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.35),
+
+        0 0 30px rgba(37,99,235,.20);
+
+}
+
+.stat-card h3{
+    color:#dbeafe;
+    margin-bottom:18px;
+    font-size:18px;
+}
+
+.ai-card p{
+
+    font-size:22px;
+
+    line-height:1.8;
+
+    color:#e2e8f0;
+
+}
+.stat-card p{
+
+    font-size:28px;
+
+    font-weight:700;
+
+}
+
+/* Different colors */
+
+#score{
+
+    color:#22c55e;
+
+}
+
+#entropy{
+
+    color:#facc15;
+
+}
+
+#crack{
+
+    color:#fb923c;
+
+}
+
+#breach{
+
+    color:#ef4444;
+
+}
+
+/* ==========================
+        SUGGESTIONS
+========================== */
+
+#tips{
+
+    margin-top:20px;
+
+    padding:20px 25px;
+
+    background:rgba(255,255,255,.06);
+
+    border-left:5px solid #38bdf8;
+
+    border-radius:12px;
+
+    line-height:2;
+
+}
+
+#tips li{
+
+    margin-left:15px;
+
+}
+
+/* ==========================
+        ANIMATION
+========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================
+        RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .navbar ul{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+    .container{
+
+        padding:15px;
+
+    }
+
+    
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .card h1{
+
+        font-size:30px;
+
+    }
+
+    #strength{
+
+        font-size:28px;
+
+    }
+
+}
+/* ======================================
+   Animated Cyber Background
+====================================== */
+
+.tips-card ul{
+
+    margin-top:15px;
+
+    line-height:2;
+
+}
+
+.tips-card li{
+
+    margin-left:20px;
+
+    font-size:17px;
+
+}
+/* Floating particles */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+        radial-gradient(circle,#38bdf8 2px,transparent 2px);
+
+    background-size:80px 80px;
+
+    opacity:.18;
+
+    animation:moveDots 25s linear infinite;
+
+    z-index:-2;
+}
+
+/* Moving Glow */
+
+body::after{
+
+    content:"";
+
+    position:fixed;
+
+    width:600px;
+    height:600px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(56,189,248,.25),
+        transparent 70%);
+
+    top:-150px;
+    left:-150px;
+
+    animation:moveGlow 14s ease-in-out infinite alternate;
+
+    z-index:-1;
+}
+
+@keyframes moveDots{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-80px);
+    }
+
+}
+
+@keyframes moveGlow{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(700px,250px);
+    }
+
+    100%{
+        transform:translate(300px,650px);
+    }
+
+}
+.animated-bg{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+}
+
+.container,
+.navbar,
+.hero,
+main,
+.checker-container{
+    position:relative;
+    z-index:5;
+}
+.grade-display{
+
+    font-size:48px;
+
+    font-weight:700;
+
+    color:#38bdf8;
+
+    margin-top:20px;
+
+}
+/* Bigger Breach Card */
+
+.breach-card{
+    grid-column: 1 / 3;   /* Span both columns */
+    min-height: 180px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+.security-index{
+    font-size:48px;
+    font-weight:700;
+    color:#22c55e;
+}
+
+.security-index span{
+    font-size:22px;
+    opacity:.8;
+}
+/* ================================
+   Security Index
+================================ */
+
+.security-score-card{
+
+    text-align:center;
+
+    margin:15px 0 20px;
+
+}
+
+.circle-wrapper{
+    display:flex;
+    justify-content:center;
+    margin:25px 0;
+}
+
+
+
+@keyframes pulseCircle{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+/*==================================
+Security Index
+==================================*/
+.circle{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#0ea5e9,#2563eb);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+    animation:pulseCircle 2.5s infinite;
+}
+
+.circle::before{
+    content:"";
+    position:absolute;
+
+    width:145px;
+    height:145px;
+
+    border-radius:50%;
+
+    background:#0f172a;
+
+    z-index:1;
+}
+
+.circle span{
+
+    position:relative;
+
+    z-index:2;
+
+    font-size:46px;
+
+    font-weight:800;
+
+    color:#22c55e;
+
+}
+
+
+#strength{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    font-size:42px;
+
+    font-weight:800;
+
+}
+.dashboard-grid{
+
+    display:grid;
+margin-top:10px;
+    grid-template-columns:repeat(2,1fr);
+
+    gap:12px;
+
+}
+.ai-card,
+.tips-card{
+
+    margin-top:20px;
+
+    padding:22px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.06);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.tips-card h3{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+#tips{
+    padding-left:20px;
+    line-height:1.8;
+    margin:0;
+}
+html{
+    scroll-behavior:smooth;
+}
+.container{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    padding:110px 20px 80px;
+
+    animation:popup .8s ease;
+}
+.ai-card,
+.tips-card,
+.stat-card{
+    transition:.3s;
+}
+
+.ai-card:hover,
+.tips-card:hover,
+.stat-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+#checkBtn:active{
+    transform:scale(.97);
+}
+.title-header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+}
+.info-link{
+    display:inline-block;
+    margin-top:12px;
+    color:#38bdf8;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.info-link:hover{
+    color:#7dd3fc;
+    text-decoration:underline;
+}
+.ai-card{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:18px;
+    padding:20px;
+    margin-top:18px;
+}
+
+.ai-card h3{
+    margin-bottom:12px;
+    color:#38bdf8;
+}
+
+#aiVerdict{
+    font-size:18px;
+    line-height:1.7;
+}
+/* ========================================
+   RESPONSIVE DESIGN
+   KAVACH PRO PASSWORD CHECKER
+======================================== */
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .title-header {
+        justify-content: center;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Navbar */
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .navbar ul {
+        gap: 15px;
+    }
+
+
+    /* Main container */
+
+    .container {
+        width: calc(100% - 24px);
+        margin: 15px auto;
+    }
+
+
+    .card {
+        padding: 20px 15px;
+    }
+
+
+    /* Title */
+
+    .title-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .title-text h1 {
+        font-size: 26px;
+    }
+
+    .title-area p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* Password input */
+
+    .input-box {
+        width: 100%;
+    }
+
+    .input-box input {
+        width: 100%;
+    }
+
+
+    /* Analyze button */
+
+    #checkBtn {
+        width: 100%;
+    }
+
+
+    /* Security score */
+
+    .security-score-card {
+        padding: 20px 15px;
+    }
+
+
+    .circle {
+        width: 140px;
+        height: 140px;
+    }
+
+
+    .circle span {
+        font-size: 26px;
+    }
+
+
+    /* Statistics */
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+
+    .stat-card {
+        padding: 18px;
+    }
+
+
+    /* AI verdict */
+
+    .ai-card {
+        padding: 18px;
+    }
+
+
+    /* Recommendations */
+
+    .tips-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+
+    /* Navbar */
+
+    .navbar {
+        height: auto;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+
+    .navbar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+
+    .logo {
+        font-size: 20px;
+    }
+
+
+    /* Main card */
+
+    .container {
+        width: calc(100% - 16px);
+    }
+
+
+    .card {
+        padding: 18px 12px;
+        border-radius: 16px;
+    }
+
+
+    /* Title */
+
+    .title-text h1 {
+        font-size: 22px;
+    }
+
+
+    .title-area p {
+        font-size: 12px;
+    }
+
+
+    /* Security circle */
+
+    .circle {
+        width: 120px;
+        height: 120px;
+    }
+
+
+    .circle span {
+        font-size: 23px;
+    }
+
+
+    /* Cards */
+
+    .stat-card,
+    .ai-card,
+    .tips-card {
+        padding: 16px;
+    }
+
+
+    /* Text */
+
+    .stat-card h3,
+    .ai-card h3,
+    .tips-card h3 {
+        font-size: 15px;
+    }
+
+
+    .stat-card p {
+        font-size: 14px;
+    }
+
+
+    .info-link {
+        font-size: 11px;
+    }
+
+}
+/* ========================================
+   FINAL UI POLISH
+   KAVACH PRO PASSWORD CHECKER
+======================================== */
+
+/* Cards */
+
+.stat-card,
+.ai-card,
+.tips-card,
+.security-score-card {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.stat-card:hover,
+.ai-card:hover,
+.tips-card:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(41, 184, 255, 0.45);
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.20);
+}
+
+
+/* Analyze button */
+
+#checkBtn {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+#checkBtn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 22px rgba(37, 156, 255, 0.30);
+}
+
+#checkBtn:active {
+    transform: translateY(0);
+}
+
+#checkBtn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+
+/* Info links */
+
+.info-link {
+    transition:
+        color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.info-link:hover {
+    color: #7dd3fc;
+
+    padding-left: 3px;
+}
+
+
+/* Password visibility button */
+
+#togglePassword {
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease;
+}
+
+#togglePassword:hover {
+    transform: scale(1.08);
+    opacity: 0.85;
+}
+
+
+/* AI Verdict */
+
+.ai-card {
+    border-left:
+        3px solid #29b8ff;
+}
+
+
+/* Recommendations */
+
+.tips-card li {
+    transition:
+        transform 0.2s ease;
+}
+
+.tips-card li:hover {
+    transform: translateX(3px);
+}
+/* ========================================
+   NAVBAR POLISH
+======================================== */
+
+.navbar a {
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+
+    background: #29b8ff;
+
+    transition: width 0.25s ease;
+}
+
+.navbar a:hover {
+    color: #29b8ff;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+
+/* Current page indication */
+
+.navbar a[href*="checker"] {
+    color: #29b8ff;
+}
+
+.navbar a[href*="checker"]::after {
+    width: 100%;
+}
+/* ========================================
+   SECURITY INDEX UI POLISH
+======================================== */
+
+.security-score-card {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.security-score-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.22);
+}
+
+
+/* Progress bar */
+
+.progress {
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.progress-bar {
+    transition:
+        width 0.7s ease,
+        background 0.4s ease;
+}
+
+
+/* Score circle */
+
+.circle {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.security-score-card:hover .circle {
+    transform: scale(1.03);
+
+    box-shadow:
+        0 0 30px rgba(41, 184, 255, 0.18);
+}
+
+
+/* Strength text */
+
+#strength {
+    transition:
+        color 0.3s ease;
+}
+/* ========================================
+   STATISTICS CARDS
+======================================== */
+
+.dashboard-grid {
+    gap: 18px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: #29b8ff;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    border-color:
+        rgba(41, 184, 255, 0.45);
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.20);
+}
+/* ========================================
+   STATISTIC VALUES
+======================================== */
+
+.stat-card p {
+    transition:
+        transform 0.25s ease,
+        color 0.25s ease;
+}
+
+.stat-card:hover p {
+    transform: scale(1.04);
+    color: #38bdf8;
+}
+/* ========================================
+   AI SECURITY VERDICT
+======================================== */
+
+.ai-card {
+    position: relative;
+    overflow: hidden;
+
+    margin-top: 20px;
+    padding: 22px 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 56, 96, 0.95),
+            rgba(12, 39, 75, 0.95)
+        );
+
+    border: 1px solid rgba(41, 184, 255, 0.30);
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Small blue accent */
+
+.ai-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: #29b8ff;
+
+    border-radius: 4px 0 0 4px;
+}
+
+
+/* Hover */
+
+.ai-card:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(41, 184, 255, 0.55);
+
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Heading */
+
+.ai-card h3 {
+    margin: 0 0 10px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #f8fafc;
+}
+
+
+/* AI report text */
+
+#aiVerdict {
+    margin: 0;
+
+    color: #dbeafe;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+    transition:
+        opacity 0.25s ease;
+}
+
+
+/* Links inside AI verdict */
+
+#aiVerdict a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+#aiVerdict a:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .ai-card {
+        padding: 18px 18px 18px 20px;
+        margin-top: 16px;
+    }
+
+    .ai-card h3 {
+        font-size: 16px;
+    }
+
+    #aiVerdict {
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+}
+/* ========================================
+   AI SECURITY VERDICT
+======================================== */
+
+.ai-card {
+    position: relative;
+    overflow: hidden;
+
+    margin-top: 20px;
+    padding: 22px 24px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(20, 56, 96, 0.95),
+            rgba(12, 39, 75, 0.95)
+        );
+
+    border: 1px solid rgba(41, 184, 255, 0.30);
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Small blue accent */
+
+.ai-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 100%;
+
+    background: #29b8ff;
+
+    border-radius: 4px 0 0 4px;
+}
+
+
+/* Hover */
+
+.ai-card:hover {
+    transform: translateY(-3px);
+
+    border-color:
+        rgba(41, 184, 255, 0.55);
+
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Heading */
+
+.ai-card h3 {
+    margin: 0 0 10px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #f8fafc;
+}
+
+
+/* AI report text */
+
+#aiVerdict {
+    margin: 0;
+
+    color: #dbeafe;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+    transition:
+        opacity 0.25s ease;
+}
+
+
+/* Links inside AI verdict */
+
+#aiVerdict a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+#aiVerdict a:hover {
+    text-decoration: underline;
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .ai-card {
+        padding: 18px 18px 18px 20px;
+        margin-top: 16px;
+    }
+
+    .ai-card h3 {
+        font-size: 16px;
+    }
+
+    #aiVerdict {
+        font-size: 13px;
+        line-height: 1.55;
+    }
+
+}

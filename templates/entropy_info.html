@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Password Entropy</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/checker.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🎲 Password Entropy</h1>
+<p class="source-link">
+    <a href="https://en.wikipedia.org/wiki/Password_strength"
+       target="_blank">
+       Learn More
+    </a>
+</p>
+
+<p>
+
+Entropy measures how unpredictable your password is.
+The higher the entropy, the harder it is for attackers to guess.
+
+</p>
+
+<br>
+
+<h2>Formula Used</h2>
+
+<p>
+
+Entropy = Password Length × log₂(Character Set Size)
+
+</p>
+
+<br>
+
+<h2>Character Set Size</h2>
+
+<ul>
+
+<li>Lowercase Letters = 26</li>
+
+<li>Uppercase Letters = 26</li>
+
+<li>Numbers = 10</li>
+
+<li>Special Characters ≈ 32</li>
+
+</ul>
+
+<br>
+
+<h2>Example</h2>
+
+<p>
+
+Password: <b>Abc@1234</b>
+
+</p>
+
+<p>
+
+Length = 8
+
+</p>
+
+<p>
+
+Character Set = 26 + 26 + 10 + 32 = 94
+
+</p>
+
+<p>
+
+Entropy ≈ 8 × log₂(94) ≈ 52.4 bits
+
+</p>
+
+<br>
+
+<h2>Entropy Levels</h2>
+
+<table style="width:100%;text-align:center">
+
+<tr>
+
+<th>Entropy</th>
+
+<th>Security</th>
+
+</tr>
+
+<tr>
+
+<td>Below 40 bits</td>
+
+<td>Weak</td>
+
+</tr>
+
+<tr>
+
+<td>40–60 bits</td>
+
+<td>Moderate</td>
+
+</tr>
+
+<tr>
+
+<td>60–80 bits</td>
+
+<td>Strong</td>
+
+</tr>
+
+<tr>
+
+<td>80+ bits</td>
+
+<td>Excellent</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<a href="{{ url_for('checker') }}">
+
+← Back to Password Checker
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
