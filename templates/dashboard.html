@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kavach Pro Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="background"></div>
+<header class="dashboard-header">
+
+<div class="header-left">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-shield-halved logo-fa"></i>
+
+        <span class="logo-text">
+            Kavach <span>Pro</span>
+        </span>
+
+    </div>
+
+    <p>Security Analytics Dashboard</p>
+
+</div>
+
+<div class="header-right">
+
+    <a href="{{ url_for('checker') }}" class="back-btn">
+        ← Password Checker
+    </a>
+
+    <a href="{{ url_for('home') }}" class="home-btn">
+        🏠 Home
+    </a>
+
+</div>
+
+</header>
+
+<section class="cards">
+
+<div class="card total fadeUp">
+    <span>🛡</span>
+    <h2>{{ total }}</h2>
+    <p>Total Checks</p>
+</div>
+
+<div class="card strong">
+    <span>🔐</span>
+    <h2>{{ strong }}</h2>
+    <p>Strong Passwords</p>
+</div>
+
+<div class="card medium">
+    <span>🟠</span>
+    <h2>{{ medium }}</h2>
+    <p>Medium Passwords</p>
+</div>
+
+<div class="card weak">
+    <span>🔴</span>
+    <h2>{{ weak }}</h2>
+    <p>Weak Passwords</p>
+</div>
+
+<div class="card breach">
+    <span>🚨</span>
+    <h2>{{ breached }}</h2>
+    <p>Breached</p>
+</div>
+
+<div class="card entropy">
+    <span>📊</span>
+    <h2>{{ entropy }}</h2>
+    <p>Average Entropy</p>
+</div>
+
+</section>
+<section class="dashboard-grid">
+
+<div class="chart-box">
+<h2><span>🛡</span> Password Health</h2>
+<canvas id="pieChart"></canvas>
+</div>
+
+<div class="chart-box">
+<h2><span>📊</span> Password Distribution</h2>
+<canvas id="barChart"></canvas>
+</div>
+<div class="chart-box">
+
+    <h2><span>📈</span> Security Trend</h2>
+
+    <canvas id="lineChart"></canvas>
+
+</div>
+<div class="chart-box">
+<h2><span>🎯</span> Security Score</h2>
+
+<div class="gauge">
+
+<div class="gauge-circle">
+
+<h1>{{ ((strong/(total if total else 1))*100)|round(0) }}%</h1>
+
+<span>Secure</span>
+
+</div>
+
+<p>Overall Secure</p>
+
+</div>
+
+</div>
+
+<div class="chart-box">
+
+<h2><span>💡</span> Security Insights</h2>
+<ul class="insights">
+
+<li><strong>🟢 Strong Passwords</strong><span>{{ strong }}</span></li>
+
+<li><strong>🟠 Medium Passwords</strong><span>{{ medium }}</span></li>
+
+<li><strong>🔴 Weak Passwords</strong><span>{{ weak }}</span></li>
+
+<li><strong>🚨 Breached</strong><span>{{ breached }}</span></li>
+
+<li><strong>📊 Avg Entropy</strong><span>{{ entropy }} bits</span></li>
+
+</ul>
+
+</div>
+
+</section>
+
+<section class="recent">
+
+<h2>📋 Security Analysis Summary</h2>
+
+<table class="summary-table">
+<tr>
+
+<th>Total</th>
+
+<th>Strong</th>
+
+<th>Medium</th>
+
+<th>Weak</th>
+
+<th>Breached</th>
+
+</tr>
+
+<tr>
+
+<td>{{ total }}</td>
+
+<td>{{ strong }}</td>
+
+<td>{{ medium }}</td>
+
+<td>{{ weak }}</td>
+
+<td>{{ breached }}</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<script>
+
+const strong = {{ strong }};
+const medium = {{ medium }};
+const weak = {{ weak }};
+const breached = {{ breached }};
+
+// ================= Doughnut Chart =================
+
+new Chart(document.getElementById("pieChart"), {
+
+    type: "doughnut",
+
+    data: {
+
+        labels: ["Strong", "Medium", "Weak"],
+
+        datasets: [{
+
+            data: [strong, medium, weak],
+
+            backgroundColor: [
+                "#22c55e",
+                "#f59e0b",
+                "#ef4444"
+            ],
+
+            borderWidth: 2,
+            borderColor: "#ffffff"
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                position: "bottom",
+
+                labels: {
+
+                    color: "white"
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+// ================= Bar Chart =================
+
+new Chart(document.getElementById("barChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: ["Strong", "Medium", "Weak", "Breached"],
+
+        datasets: [{
+
+            data: [strong, medium, weak, breached],
+
+            backgroundColor: [
+
+                "#22c55e",
+
+                "#f59e0b",
+
+                "#ef4444",
+
+                "#3b82f6"
+
+            ],
+
+            borderRadius: 10
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    color: "white"
+
+                },
+
+                grid: {
+
+                    color: "rgba(255,255,255,.1)"
+
+                }
+
+            },
+
+            x: {
+
+                ticks: {
+
+                    color: "white"
+
+                },
+
+                grid: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+// ================= Line Chart =================
+
+new Chart(document.getElementById("lineChart"), {
+
+    type: "line",
+
+    data: {
+
+        labels: ["Strong", "Medium", "Weak", "Breached"],
+
+        datasets: [{
+
+            data: [strong, medium, weak, breached],
+
+            borderColor: "#38bdf8",
+
+            backgroundColor: "rgba(56,189,248,.2)",
+
+            fill: true,
+
+            tension: 0.4,
+
+            pointRadius: 6,
+
+            pointBackgroundColor: "#38bdf8"
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        maintainAspectRatio: false,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    color: "white"
+
+                },
+
+                grid: {
+
+                    color: "rgba(255,255,255,.1)"
+
+                }
+
+            },
+
+            x: {
+
+                ticks: {
+
+                    color: "white"
+
+                },
+
+                grid: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+<footer class="footer">
+
+<div class="footer-logo">
+
+    <i class="fa-solid fa-shield-halved"></i>
+
+    <span>Kavach <span class="pro">Pro</span></span>
+
+</div>
+
+<p>
+
+Built with Flask • Python • SQLite • HTML • CSS • JavaScript • Chart.js
+
+</p>
+
+<p>
+
+© 2026 All Rights Reserved
+
+</p>
+
+</footer>
+</body>
+</html>

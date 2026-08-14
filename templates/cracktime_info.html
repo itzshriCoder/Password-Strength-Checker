@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Crack Time Estimation</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/checker.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>⏱ Crack Time Estimation</h1>
+<p class="source-link">
+    <a href="https://en.wikipedia.org/wiki/Password_cracking"
+       target="_blank">
+       Learn More
+    </a>
+</p>
+<p>
+
+Crack Time estimates how long it would take an attacker to guess your password using brute-force attacks.
+
+</p>
+
+<br>
+
+<h2>How It Works</h2>
+
+<p>
+
+Your password entropy is converted into the total number of possible password combinations.
+
+</p>
+
+<p>
+
+The application then assumes a high-speed attacker capable of making billions of guesses per second and estimates the time required to test all combinations.
+
+</p>
+
+<br>
+
+<h2>General Scale</h2>
+
+<table style="width:100%;text-align:center">
+
+<tr>
+<th>Estimated Time</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>Instantly</td>
+<td>Very Weak Password</td>
+</tr>
+
+<tr>
+<td>Seconds / Minutes</td>
+<td>Weak Password</td>
+</tr>
+
+<tr>
+<td>Hours / Days</td>
+<td>Moderate Password</td>
+</tr>
+
+<tr>
+<td>Months / Years</td>
+<td>Strong Password</td>
+</tr>
+
+<tr>
+<td>Millions of Years</td>
+<td>Excellent Password</td>
+</tr>
+
+</table>
+
+<br>
+
+<h2>Factors Affecting Crack Time</h2>
+
+<ul>
+
+<li>Password Length</li>
+
+<li>Character Variety</li>
+
+<li>Password Entropy</li>
+
+<li>Guessing Speed</li>
+
+<li>Modern Computing Power</li>
+
+</ul>
+
+<br>
+
+<p>
+
+A longer password with uppercase letters, lowercase letters, numbers, and symbols dramatically increases the estimated crack time.
+
+</p>
+
+<br>
+
+<a href="{{ url_for('checker') }}">
+
+← Back to Password Checker
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

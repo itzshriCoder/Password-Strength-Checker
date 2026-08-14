@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Security Grade</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/checker.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🎓 Security Grade</h1>
+
+<p class="source-link">
+    <a href="https://pages.nist.gov/800-63-4/sp800-63b/passwords/"
+       target="_blank">
+       Learn More
+    </a>
+</p>
+<p>
+
+The Security Grade summarizes your password quality.
+
+</p>
+
+<br>
+
+<table style="width:100%;text-align:center">
+
+<tr>
+
+<th>Score</th>
+
+<th>Grade</th>
+
+</tr>
+
+<tr>
+
+<td>100%</td>
+
+<td>A+</td>
+
+</tr>
+
+<tr>
+
+<td>90%</td>
+
+<td>A</td>
+
+</tr>
+
+<tr>
+
+<td>75%</td>
+
+<td>B</td>
+
+</tr>
+
+<tr>
+
+<td>60%</td>
+
+<td>C</td>
+
+</tr>
+
+<tr>
+
+<td>40%</td>
+
+<td>D</td>
+
+</tr>
+
+<tr>
+
+<td>0–20%</td>
+
+<td>F</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<p>
+
+The grade depends on:
+
+</p>
+
+<ul>
+
+<li>Password Length</li>
+
+<li>Uppercase Letters</li>
+
+<li>Lowercase Letters</li>
+
+<li>Numbers</li>
+
+<li>Special Characters</li>
+
+<li>Common Password Detection</li>
+
+</ul>
+
+<br>
+
+<a href="{{ url_for('checker') }}">
+← Back to Password Checker
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

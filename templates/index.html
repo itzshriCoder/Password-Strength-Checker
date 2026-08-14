@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PasswordShield Pro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<!-- Animated Background -->
+<div class="animated-bg">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<!-- Navbar -->
+ <!-- ================= NAVBAR ================= -->
+
+
+    <nav class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        Kavach <span>Pro</span>
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-buttons">
+
+        <a href="{{ url_for('checker') }}" class="checker-btn">
+            Launch App
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="dashboard-btn">
+            📊 Analytics Dashboard
+        </a>
+
+    </div>
+
+</nav>
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <span class="badge">
+                🔒 Secure Your Password
+            </span>
+
+            <h1>
+
+                Check Your Password
+
+                <span>Strength Instantly</span>
+
+            </h1>
+
+            <p>
+
+                Kavach Pro helps you evaluate password strength,
+                estimate crack time, detect breached passwords,
+                and receive intelligent security recommendations.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('checker') }}" class="btn-primary">
+
+                    Try Password Checker
+
+                </a>
+
+                <a href="#security-awareness" class="btn-secondary">
+    Learn More
+</a>
+
+            </div>
+
+        </div>
+
+        
+   <div class="hero-right">
+
+    <!-- Floating Icons -->
+
+    <div class="floating shield">
+        <i class="fa-solid fa-shield-halved"></i>
+    </div>
+
+    <div class="floating lock">
+        <i class="fa-solid fa-lock"></i>
+    </div>
+
+    <div class="floating key">
+        <i class="fa-solid fa-key"></i>
+    </div>
+
+    <div class="floating users">
+        <i class="fa-solid fa-users"></i>
+    </div>
+
+    <div class="floating laptop">
+        <i class="fa-solid fa-laptop-code"></i>
+    </div>
+
+    <!-- Hero Image Slider -->
+<div class="hero-slider">
+
+        <img src="{{ url_for('static', filename='images/hero1.jpg') }}" class="slide active">
+
+        <img src="{{ url_for('static', filename='images/hero2.jpg') }}" class="slide">
+
+        <img src="{{ url_for('static', filename='images/hero3.jpg') }}" class="slide">
+
+        <img src="{{ url_for('static', filename='images/hero4.jpg') }}" class="slide">
+
+    </div>
+
+</div>
+    <script>
+
+// ========================================
+// HERO IMAGE SLIDER
+// ========================================
+
+const slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+function showSlide(index) {
+
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    if (slides[index]) {
+        slides[index].classList.add("active");
+    }
+}
+
+if (slides.length > 0) {
+
+    setInterval(() => {
+
+        current++;
+
+        if (current >= slides.length) {
+            current = 0;
+        }
+
+        showSlide(current);
+
+    }, 6000);
+
+}
+
+
+// ========================================
+// LOAD SECURITY STATISTICS
+// ========================================
+
+async function loadStats() {
+
+    try {
+
+        const response =
+            await fetch("/api/stats", {
+                cache: "no-store"
+            });
+
+        if (!response.ok) {
+            throw new Error(
+                "Failed to load statistics"
+            );
+        }
+
+        const data =
+            await response.json();
+
+
+        console.log(
+            "📊 Live Statistics:",
+            data
+        );
+
+
+        // ========================================
+        // DATABASE VALUES
+        // ========================================
+
+        const total =
+            Number(data.total || 0);
+
+        const strong =
+            Number(data.strong || 0);
+
+        const medium =
+            Number(data.medium || 0);
+
+        const weak =
+            Number(data.weak || 0);
+
+        const breached =
+            Number(data.breached || 0);
+
+
+        // ========================================
+        // MAIN STATISTICS
+        // ========================================
+
+        const totalChecks =
+            document.getElementById("totalChecks");
+
+        if (totalChecks) {
+
+            totalChecks.innerText =
+                total.toLocaleString();
+
+        }
+
+
+        // ========================================
+        // ACCURACY
+        // ========================================
+
+        const accuracyElement =
+            document.getElementById("accuracy");
+
+        const classifiedTotal =
+            strong + medium + weak;
+
+        let accuracy = 0;
+
+        if (classifiedTotal > 0) {
+
+            accuracy =
+                ((strong + medium) /
+                classifiedTotal) * 100;
+
+        }
+
+
+        if (accuracyElement) {
+
+            accuracyElement.innerText =
+                accuracy.toFixed(1) + "%";
+
+        }
+
+
+        // ========================================
+        // SECURITY PULSE
+        // ========================================
+
+        const pulseTested =
+            document.getElementById("pulse-tested");
+
+        const pulseStrong =
+            document.getElementById("pulse-strong");
+
+        const pulseBreached =
+            document.getElementById("pulse-breached");
+
+
+        // Passwords Tested
+
+        if (pulseTested) {
+
+            pulseTested.innerText =
+                total.toLocaleString();
+
+        }
+
+
+        // Strong Passwords
+
+        if (pulseStrong) {
+
+            pulseStrong.innerText =
+                strong.toLocaleString();
+
+        }
+
+
+        // Breached Passwords
+
+        if (pulseBreached) {
+
+            pulseBreached.innerText =
+                breached.toLocaleString();
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "❌ Statistics Error:",
+            error
+        );
+
+    }
+
+}
+
+
+// ========================================
+// INITIAL LOAD
+// ========================================
+
+loadStats();
+
+
+// ========================================
+// REAL-TIME UPDATE
+// Every 5 seconds
+// ========================================
+
+setInterval(
+    loadStats,
+    5000
+);
+
+</script>
+
+</div>
+        </section>      
+          <!-- Trust Bar -->
+<section class="trust-bar">
+
+    <div>⚡ Real-Time Analysis</div>
+    <div>🔐 Shows Unpredictability </div>
+    <div>🛡 Breach Detection</div>
+    <div>📊 Entropy Calculation</div>
+
+</section>
+<section class="security-awareness" id="security-awareness">
+
+    <h2>
+    <i class="fa-solid fa-shield-halved"></i>
+    Why Password Security Matters
+</h2>
+
+    <p class="security-subtitle">
+        Every second, thousands of passwords are attacked across the internet.
+        Kavach Pro helps you understand these threats and stay protected.
+    </p>
+<div class="awareness-grid">
+    <a href="https://owasp.org/www-community/attacks/Brute_force_attack"
+   target="_blank"
+   class="awareness-link">
+
+<div class="awareness-card">
+    <i class="fa-solid fa-user-secret"></i>
+    <h3>Brute Force Attack</h3>
+
+    <p>
+        Hackers try millions of password combinations until they find the correct one.
+        Longer and more complex passwords dramatically increase the time required.
+    </p>
+
+    <span class="learn-more">
+        Learn More →
+    </span>
+
+</div>
+</a>
+<a href="https://owasp.org/www-community/attacks/Password_Spraying_Attack"
+   target="_blank"
+   class="awareness-link">
+
+<div class="awareness-card">
+
+<i class="fa-solid fa-book"></i>
+
+<h3>Dictionary Attack</h3>
+
+<p>
+Attackers use huge lists of common passwords such as
+"password123" or "qwerty" to break accounts quickly.
+</p>
+
+<span class="learn-more">
+Learn More →
+</span>
+
+</div>
+</a>
+
+<a href="https://en.wikipedia.org/wiki/List_of_data_breaches"
+   target="_blank"
+   class="awareness-link">
+
+<div class="awareness-card">
+
+<i class="fa-solid fa-database"></i>
+
+<h3>Data Breaches</h3>
+
+<p>
+Millions of passwords are leaked every year.
+Reusing a breached password puts every account at risk.
+</p>
+
+<span class="learn-more">
+Learn More →
+</span>
+
+</div>
+</a>
+
+<a href="https://pages.nist.gov/800-63-4/sp800-63b.html"
+   target="_blank"
+   class="awareness-link">
+
+<div class="awareness-card">
+
+<i class="fa-solid fa-chart-column"></i>
+
+<h3>Password Entropy</h3>
+
+<p>
+Entropy measures password randomness.
+Higher entropy means significantly stronger protection.
+</p>
+
+<span class="learn-more">
+Learn More →
+</span>
+
+</div>
+</a>
+
+<a href="https://www.security.org/how-secure-is-my-password/"
+   target="_blank"
+   class="awareness-link">
+
+<div class="awareness-card">
+
+<i class="fa-solid fa-stopwatch"></i>
+
+<h3>Crack Time</h3>
+
+<p>
+Kavach Pro estimates how long modern hardware would need
+to crack your password.
+</p>
+
+<span class="learn-more">
+Learn More →
+</span>
+
+</div>
+</a>
+<a href="https://owasp.org/www-project-top-ten/"
+   target="_blank"
+   class="awareness-link">
+
+<div class="awareness-card">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+<h3>How Kavach Pro Helps</h3>
+
+<p>
+Our analyzer checks strength,
+breach history,
+entropy,
+crack time
+and provides personalized recommendations.
+</p>
+
+<span class="learn-more">
+Learn More →
+</span>
+
+</div>
+
+</a>
+
+    </div>
+
+</section>
+<!-- ========================================
+     KAVACH SECURITY PULSE
+======================================== -->
+
+<section class="security-pulse">
+
+    <div class="pulse-header">
+        <span class="pulse-badge">⚡ LIVE SECURITY MONITOR</span>
+
+        <h2>
+            Kavach <span>Security Pulse</span>
+        </h2>
+
+        <p>
+            Real-time insight into your password security.
+        </p>
+    </div>
+
+
+    <div class="security-core">
+
+        <!-- Radar rings -->
+        <div class="radar-ring ring-one"></div>
+        <div class="radar-ring ring-two"></div>
+        <div class="radar-ring ring-three"></div>
+
+
+        <!-- Scanning line -->
+        <div class="scan-line"></div>
+
+
+        <!-- Central core -->
+        <div class="core">
+
+            <div class="core-icon">
+                🛡️
+            </div>
+
+            <div class="core-status">
+                SYSTEM
+            </div>
+
+            <div class="core-title">
+                PROTECTED
+            </div>
+
+            <div class="core-dot"></div>
+
+        </div>
+
+
+        <!-- Floating particles -->
+        <span class="pulse-particle particle-one"></span>
+        <span class="pulse-particle particle-two"></span>
+        <span class="pulse-particle particle-three"></span>
+        <span class="pulse-particle particle-four"></span>
+        <span class="pulse-particle particle-five"></span>
+        <span class="pulse-particle particle-six"></span>
+
+    </div>
+
+
+    <!-- Security indicators -->
+
+    <div class="pulse-stats">
+
+        <div class="pulse-stat">
+
+            <span class="pulse-stat-icon">
+                🔐
+            </span>
+
+            <strong id="pulse-tested">
+                0
+            </strong>
+
+            <span>
+                Passwords Tested
+            </span>
+
+        </div>
+
+
+        <div class="pulse-stat">
+
+            <span class="pulse-stat-icon">
+                🛡️
+            </span>
+
+            <strong id="pulse-strong">
+                0
+            </strong>
+
+            <span>
+                Strong Passwords
+            </span>
+
+        </div>
+
+
+        <div class="pulse-stat">
+
+            <span class="pulse-stat-icon">
+                ⚠️
+            </span>
+
+            <strong id="pulse-breached">
+                0
+            </strong>
+
+            <span>
+                Breached Passwords
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="pulse-status">
+
+        <span class="status-dot"></span>
+
+        KAVACH ENGINE ACTIVE
+
+    </div>
+
+</section>
+
+<section class="features" id="features">
+
+    <h2>Powerful Features</h2>
+
+    <div class="feature-grid">
+
+        <div class="card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Password Strength</h3>
+            <p>Evaluate passwords using six advanced security rules.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-lock"></i>
+            <h3>Breach Detection</h3>
+            <p>Checks whether your password has appeared in known data breaches.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Crack Time</h3>
+            <p>Estimate how long attackers need to crack the password.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Entropy Score</h3>
+            <p>Measure password randomness using entropy calculations.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Suggestions</h3>
+            <p>Receive smart recommendations to strengthen weak passwords.</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h3>Responsive Design</h3>
+            <p>Works beautifully on desktop, tablet and mobile devices.</p>
+        </div>
+
+    </div> <!-- End feature-grid -->
+
+</section> <!-- End features -->
+
+<!-- ========================================
+     ABOUT KAVACH PRO
+======================================== -->
+
+<section class="about" id="about">
+
+    <div class="about-container">
+
+        <!-- LEFT SIDE -->
+        <div class="about-content">
+
+            <span class="about-badge">
+                <i class="fa-solid fa-shield-halved"></i>
+                ABOUT KAVACH PRO
+            </span>
+
+            <h2>
+                Smart Password Security
+                <span>Built for Everyone.</span>
+            </h2>
+
+            <p class="about-intro">
+                Kavach Pro is a modern password security analyzer designed
+                to help users understand how secure their passwords really are.
+                Instead of simply telling you whether a password is weak or
+                strong, Kavach Pro provides deeper security insights.
+            </p>
+
+            <p>
+                The application analyzes password strength, calculates entropy,
+                estimates crack time, detects breached passwords and provides
+                actionable recommendations to improve password security.
+            </p>
+
+            <p>
+                Kavach Pro combines a clean and interactive user interface
+                with a Python-Flask backend and MySQL database to provide
+                real-time password analysis and security statistics.
+            </p>
+
+            <div class="about-tech">
+
+                <span>
+                    <i class="fa-brands fa-python"></i>
+                    Python
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-flask"></i>
+                    Flask
+                </span>
+
+                <span>
+                    <i class="fa-brands fa-html5"></i>
+                    HTML
+                </span>
+
+                <span>
+                    <i class="fa-brands fa-css3-alt"></i>
+                    CSS
+                </span>
+
+                <span>
+                    <i class="fa-brands fa-js"></i>
+                    JavaScript
+                </span>
+
+                <span>
+                    <i class="fa-solid fa-database"></i>
+                    MySQL
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="about-visual">
+
+            <div class="about-glow"></div>
+
+            <div class="security-card main-security-card">
+
+                <div class="security-card-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>
+                    Password Protection
+                </h3>
+
+                <p>
+                    Multiple security checks work together to evaluate
+                    password strength and identify potential risks.
+                </p>
+
+                <div class="security-line"></div>
+
+                <div class="security-features">
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        Strength Analysis
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        Entropy Calculation
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        Breach Detection
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-check"></i>
+                        Crack Time Estimation
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="floating-about-card card-top">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <div>
+                    <strong>Real-Time</strong>
+                    <small>Analysis</small>
+                </div>
+
+            </div>
+
+
+            <div class="floating-about-card card-bottom">
+
+                <i class="fa-solid fa-database"></i>
+
+                <div>
+                    <strong>Secure</strong>
+                    <small>Database</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="cta">
+
+<h2>Ready to Secure Your Password?</h2>
+
+<p>
+
+Start checking your passwords instantly.
+
+</p>
+
+<a href="{{ url_for('checker') }}" class="btn-primary">
+
+Launch Password Checker
+
+</a>
+
+</section>
+<!-- ========================================
+     CONTACT SECTION
+======================================== -->
+
+<section class="contact" id="contact">
+
+    <div class="contact-content">
+
+        <span class="contact-badge">
+            <i class="fa-solid fa-envelope"></i>
+            GET IN TOUCH
+        </span>
+
+        <h2>
+            Contact <span>Us</span>
+        </h2>
+
+        <p class="contact-description">
+            Have questions, suggestions, or feedback?
+            We'd love to hear from you and help you stay secure.
+        </p>
+
+        <!-- Gmail Button -->
+<a href="mailto:sudhanshusrivastav2005@gmail.com"
+   class="email-button"
+   aria-label="Send email to Kavach Pro">
+
+    <span class="email-icon">
+        <i class="fa-solid fa-envelope"></i>
+    </span>
+
+    <span class="email-text">
+        support@kavachpro.com
+    </span>
+
+    <span class="email-arrow">
+        <i class="fa-solid fa-arrow-right"></i>
+    </span>
+
+</a>
+
+<!-- Privacy Note - NOT clickable -->
+<div class="contact-note">
+    <i class="fa-solid fa-shield-halved"></i>
+    <span>We respect your privacy and security.</span>
+</div>
+
+    <!-- Animated particles -->
+    <span class="contact-particle particle-1"></span>
+    <span class="contact-particle particle-2"></span>
+    <span class="contact-particle particle-3"></span>
+    <span class="contact-particle particle-4"></span>
+    <span class="contact-particle particle-5"></span>
+
+</section>
+<footer>
+
+    <p>© 2026 Kavach Pro</p>
+
+    <p>Built using Flask • Python • HTML • CSS • JavaScript</p>
+
+    <div class="developer-social">
+
+    <h3>Connect with the Developer</h3>
+    <div class="developer-profile">
+
+    <img src="{{ url_for('static', filename='images/profile.jpg') }}"
+         alt="Developer">
+
+    <h3>Sudhanshu Kumar Shrivastav
+        <span class="verified">
+    <i class="fa-solid fa-check"></i>
+</span>
+    </h3>
+
+</div>
+
+    <div class="social-buttons">
+
+        <a href="https://github.com/itzshriCoder" target="_blank" class="github">
+
+            <i class="fa-brands fa-github"></i>
+
+            <span>GitHub</span>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/sudhanshu-kr-shrivastav-644821340?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="linkedin">
+
+            <i class="fa-brands fa-linkedin"></i>
+
+            <span>LinkedIn</span>
+
+        </a>
+
+    </div>
+
+</div>
+</footer>
+<script>
+
+const slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+function showSlide(index){
+
+    slides.forEach(slide=>{
+        slide.classList.remove("active");
+    });
+
+    slides[index].classList.add("active");
+
+}
+
+setInterval(()=>{
+
+    current++;
+
+    if(current >= slides.length){
+        current = 0;
+    }
+
+    showSlide(current);
+
+},6000);
+async function loadStats(){
+
+    try{
+
+        const response = await fetch("/api/stats");
+
+        const data = await response.json();
+
+        document.getElementById("totalChecks").innerText =
+            data.total.toLocaleString();
+
+        const total =
+            data.strong +
+            data.medium +
+            data.weak;
+
+        let accuracy = 0;
+
+        if(total > 0){
+
+            accuracy =
+                ((data.strong + data.medium) / total) * 100;
+
+        }
+
+        document.getElementById("accuracy").innerText =
+            accuracy.toFixed(1) + "%";
+
+    }
+
+    catch(error){
+
+        console.log(error);
+
+    }
+
+}
+
+loadStats();
+setInterval(loadStats,5000);
+</script>
+
+</body>
+</html>
