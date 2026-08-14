@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Data Breach Check</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/checker.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🔒 Data Breach Check</h1>
+<p class="source-link">
+    <a href="https://en.wikipedia.org/wiki/List_of_data_breaches"
+       target="_blank">
+       Learn More
+    </a>
+</p>
+<p>
+
+The breach check determines whether your password has appeared in publicly known data breaches.
+
+</p>
+
+<br>
+
+<h2>How It Works</h2>
+
+<p>
+
+When you analyze a password, Kavach  compares it against a database of passwords exposed in previous security breaches.
+
+</p>
+
+<p>
+
+If the password is found, it is marked as <strong>Breached</strong> and the number of known occurrences is displayed.
+
+</p>
+
+<br>
+
+<h2>Possible Results</h2>
+
+<table style="width:100%; text-align:center; border-collapse:collapse;">
+
+<tr>
+
+<th>Status</th>
+
+<th>Meaning</th>
+
+</tr>
+
+<tr>
+
+<td style="color:#22c55e;"><strong>✅ Safe</strong></td>
+
+<td>Password was not found in the breach database.</td>
+
+</tr>
+
+<tr>
+
+<td style="color:#ef4444;"><strong>⚠ Breached</strong></td>
+
+<td>Password has appeared in previous data leaks and should be changed immediately.</td>
+
+</tr>
+
+</table>
+
+<br>
+
+<h2>Why This Matters</h2>
+
+<ul>
+
+<li>Breached passwords are widely known to attackers.</li>
+
+<li>Even a complex password is unsafe if it has been leaked.</li>
+
+<li>Using unique passwords for every account greatly improves security.</li>
+
+<li>Enable Multi-Factor Authentication (MFA) whenever possible.</li>
+
+</ul>
+
+<br>
+
+<h2>Recommendations</h2>
+
+<ul>
+
+<li>Never reuse passwords across multiple websites.</li>
+
+<li>Use at least 12–16 characters.</li>
+
+<li>Include uppercase, lowercase, numbers, and symbols.</li>
+
+<li>Consider using a password manager to generate and store strong passwords.</li>
+
+</ul>
+
+<br>
+
+<a href="{{ url_for('checker') }}">
+← Back to Password Checker
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

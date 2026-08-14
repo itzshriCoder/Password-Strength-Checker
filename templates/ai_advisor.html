@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Kavach Pro | AI Security Advisor
+    </title>
+
+
+    <!-- AI Advisor CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/ai_advisor.css') }}"
+    >
+
+
+    <!-- Google Fonts -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================
+         ANIMATED BACKGROUND
+    ========================================= -->
+
+    <div class="animated-bg">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <!-- ========================================
+         NAVBAR
+    ========================================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Kavach <span>Pro</span>
+
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('home') }}#features">
+                    Features
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('home') }}#about">
+                    About
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ========================================= -->
+
+    <main class="advisor-container">
+
+
+        <!-- ====================================
+             HEADER
+        ===================================== -->
+
+        <div class="ai-header">
+
+            <div class="ai-badge">
+
+                <i class="fa-solid fa-robot"></i>
+
+            </div>
+
+
+            <h1>
+                AI Security Advisor
+            </h1>
+
+
+            <p>
+                Get an intelligent security analysis
+                of your password using Gemini AI.
+            </p>
+
+        </div>
+
+
+        <!-- ====================================
+             SECURITY REPORT
+        ===================================== -->
+
+        <div class="report-card">
+
+            <h2>
+                🤖 Kavach Pro Security Report
+            </h2>
+
+
+            <div
+                class="report-text"
+                id="aiReportContainer"
+            >
+
+                {% if ai_report %}
+
+                    <div id="aiReportContent">
+
+                        {{ ai_report|safe }}
+
+                    </div>
+
+                {% else %}
+
+                    <div
+                        id="aiReportEmpty"
+                        class="warning"
+                    >
+
+                        ⚠ Please analyze a password
+                        in the Password Checker first.
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ====================================
+             HOW AI ADVISOR WORKS
+        ===================================== -->
+
+        <div class="how-card">
+
+            <h2>
+                💡 How AI Security Advisor Works
+            </h2>
+
+
+            <ul>
+
+                <li>
+                    Your password is analyzed by
+                    the Kavach Pro security engine.
+                </li>
+
+                <li>
+                    Strength, entropy, crack time,
+                    and breach information are calculated.
+                </li>
+
+                <li>
+                    Only the security analysis results
+                    are sent to Gemini AI.
+                </li>
+
+                <li>
+                    The actual password is never
+                    sent to Gemini.
+                </li>
+
+                <li>
+                    Gemini generates a personalized
+                    security report.
+                </li>
+
+                <li>
+                    The report provides risks and
+                    recommendations to improve
+                    password security.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- ====================================
+             BACK TO CHECKER
+        ===================================== -->
+
+        <div class="back-link">
+
+            <a href="{{ url_for('checker') }}">
+
+                ← Back to Password Checker
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>
