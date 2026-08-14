@@ -45,6 +45,7 @@ const aiVerdict =
 const tips =
     document.getElementById("tips");
 
+<<<<<<< HEAD
 // Security Index circle
 const securityCircle =
     document.querySelector(".circle");
@@ -53,10 +54,13 @@ const circleValue =
     document.querySelector(".circle span");
 
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 let isAnalyzing = false;
 
 
 // ========================================
+<<<<<<< HEAD
 // SECURITY CIRCLE
 // ========================================
 
@@ -100,6 +104,8 @@ function updateSecurityCircle(value) {
 
 
 // ========================================
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 // PASSWORD VISIBILITY
 // ========================================
 
@@ -109,7 +115,13 @@ if (togglePassword) {
         "click",
         function () {
 
+<<<<<<< HEAD
             if (passwordInput.type === "password") {
+=======
+            if (
+                passwordInput.type === "password"
+            ) {
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
                 passwordInput.type = "text";
 
@@ -140,12 +152,25 @@ async function clearAIReport() {
 
     try {
 
+<<<<<<< HEAD
+=======
+        console.log(
+            "🧹 Clearing previous AI report..."
+        );
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         const response =
             await fetch(
                 "/api/clear-ai-report",
                 {
                     method: "POST",
+<<<<<<< HEAD
                     cache: "no-store",
+=======
+
+                    cache: "no-store",
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                     headers: {
                         "Content-Type":
                             "application/json"
@@ -168,17 +193,29 @@ async function clearAIReport() {
 
 
         console.log(
+<<<<<<< HEAD
             "AI report cleared:",
+=======
+            "✅ AI report cleared:",
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             result
         );
 
 
         return true;
 
+<<<<<<< HEAD
     } catch (error) {
 
         console.error(
             "CLEAR AI REPORT ERROR:",
+=======
+
+    } catch (error) {
+
+        console.error(
+            "❌ CLEAR AI REPORT ERROR:",
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             error
         );
 
@@ -195,7 +232,10 @@ async function clearAIReport() {
 
 function resetCheckerUI() {
 
+<<<<<<< HEAD
     // Score
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (score) {
 
         score.textContent =
@@ -204,7 +244,10 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Strength
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (strength) {
 
         strength.textContent =
@@ -213,7 +256,10 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Grade
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (grade) {
 
         grade.textContent =
@@ -222,7 +268,10 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Entropy
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (entropy) {
 
         entropy.textContent =
@@ -231,7 +280,10 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Crack time
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (crack) {
 
         crack.textContent =
@@ -240,7 +292,10 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Breach
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (breach) {
 
         breach.textContent =
@@ -249,7 +304,10 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Progress bar
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (progressBar) {
 
         progressBar.style.width =
@@ -258,11 +316,14 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Security circle
     updateSecurityCircle(0);
 
 
     // AI report
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (aiVerdict) {
 
         aiVerdict.textContent =
@@ -271,7 +332,10 @@ function resetCheckerUI() {
     }
 
 
+<<<<<<< HEAD
     // Suggestions
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (tips) {
 
         tips.innerHTML =
@@ -296,12 +360,24 @@ if (passwordInput) {
                 passwordInput.value.trim();
 
 
+<<<<<<< HEAD
+=======
+            // ========================================
+            // PASSWORD CLEARED
+            // ========================================
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             if (password === "") {
 
                 resetCheckerUI();
 
                 await clearAIReport();
 
+<<<<<<< HEAD
+=======
+                return;
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             }
 
         }
@@ -334,7 +410,13 @@ if (passwordInput) {
         "keydown",
         function (event) {
 
+<<<<<<< HEAD
             if (event.key === "Enter") {
+=======
+            if (
+                event.key === "Enter"
+            ) {
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
                 event.preventDefault();
 
@@ -361,6 +443,20 @@ async function checkPassword() {
     }
 
 
+<<<<<<< HEAD
+=======
+    if (!passwordInput) {
+
+        console.error(
+            "Password input not found."
+        );
+
+        return;
+
+    }
+
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     const password =
         passwordInput.value.trim();
 
@@ -387,10 +483,13 @@ async function checkPassword() {
     isAnalyzing = true;
 
 
+<<<<<<< HEAD
     // ========================================
     // ANALYZING BUTTON
     // ========================================
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     if (checkBtn) {
 
         checkBtn.disabled = true;
@@ -404,9 +503,19 @@ async function checkPassword() {
     try {
 
         // ========================================
+<<<<<<< HEAD
         // CLEAR PREVIOUS AI REPORT
         // ========================================
 
+=======
+        // CLEAR OLD AI REPORT
+        // ========================================
+
+        console.log(
+            "🧹 Clearing previous AI report..."
+        );
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         await clearAIReport();
 
 
@@ -424,14 +533,27 @@ async function checkPassword() {
                 "/check",
                 {
                     method: "POST",
+<<<<<<< HEAD
                     cache: "no-store",
+=======
+
+                    cache: "no-store",
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                     headers: {
                         "Content-Type":
                             "application/json"
                     },
 
                     body: JSON.stringify({
+<<<<<<< HEAD
                         password: password
+=======
+
+                        password:
+                            password
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                     })
 
                 }
@@ -443,7 +565,11 @@ async function checkPassword() {
 
 
         console.log(
+<<<<<<< HEAD
             "✅ Password analysis:",
+=======
+            "✅ CHECK RESPONSE:",
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             data
         );
 
@@ -475,12 +601,31 @@ async function checkPassword() {
 
 
         // ========================================
+<<<<<<< HEAD
         // GENERATE AI SECURITY REPORT
         // ========================================
 
         await generateAIVerdict(data);
 
 
+=======
+        // GENERATE AI REPORT
+        // ========================================
+
+        console.log(
+            "🤖 NOW CALLING AI ADVISOR..."
+        );
+
+
+        await generateAIVerdict(data);
+
+
+        console.log(
+            "✅ AI ADVISOR COMPLETED"
+        );
+
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     } catch (error) {
 
         console.error(
@@ -496,7 +641,10 @@ async function checkPassword() {
 
         }
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     } finally {
 
         isAnalyzing = false;
@@ -523,6 +671,7 @@ async function checkPassword() {
 function updateUI(data) {
 
     // ========================================
+<<<<<<< HEAD
     // GET SCORE
     // ========================================
 
@@ -538,18 +687,25 @@ function updateUI(data) {
 
 
     // ========================================
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     // SCORE
     // ========================================
 
     if (score) {
 
         score.textContent =
+<<<<<<< HEAD
             `${currentScore}%`;
+=======
+            `${data.score || 0}%`;
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     }
 
 
     // ========================================
+<<<<<<< HEAD
     // SECURITY CIRCLE
     // ========================================
 
@@ -559,6 +715,8 @@ function updateUI(data) {
 
 
     // ========================================
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
     // STRENGTH
     // ========================================
 
@@ -636,7 +794,11 @@ function updateUI(data) {
     if (progressBar) {
 
         progressBar.style.width =
+<<<<<<< HEAD
             `${currentScore}%`;
+=======
+            `${data.score || 0}%`;
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     }
 
@@ -663,11 +825,17 @@ function updateUI(data) {
                             "li"
                         );
 
+<<<<<<< HEAD
 
                     li.textContent =
                         suggestion;
 
 
+=======
+                    li.textContent =
+                        suggestion;
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                     tips.appendChild(li);
 
                 }
@@ -680,11 +848,17 @@ function updateUI(data) {
                     "li"
                 );
 
+<<<<<<< HEAD
 
             li.textContent =
                 "Your password meets the current security checks.";
 
 
+=======
+            li.textContent =
+                "Your password meets the current security checks.";
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             tips.appendChild(li);
 
         }
@@ -720,11 +894,19 @@ async function generateAIVerdict(data) {
 
 
         // ========================================
+<<<<<<< HEAD
         // CALL FLASK AI API
         // ========================================
 
         console.log(
             "📡 Sending analysis to /api/ai-advisor"
+=======
+        // SEND DATA TO FLASK
+        // ========================================
+
+        console.log(
+            "📡 Sending analysis to /api/ai-advisor..."
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         );
 
 
@@ -733,13 +915,22 @@ async function generateAIVerdict(data) {
                 "/api/ai-advisor",
                 {
                     method: "POST",
+<<<<<<< HEAD
                     cache: "no-store",
+=======
+
+                    cache: "no-store",
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                     headers: {
                         "Content-Type":
                             "application/json"
                     },
 
+<<<<<<< HEAD
                     // Password is NOT sent here.
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                     body: JSON.stringify({
 
                         score:
@@ -771,7 +962,11 @@ async function generateAIVerdict(data) {
         // ========================================
 
         console.log(
+<<<<<<< HEAD
             "📡 AI API status:",
+=======
+            "📡 AI API STATUS:",
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             response.status
         );
 
@@ -785,7 +980,11 @@ async function generateAIVerdict(data) {
         // ========================================
 
         console.log(
+<<<<<<< HEAD
             "🤖 AI Advisor response:",
+=======
+            "🤖 AI RESPONSE:",
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             result
         );
 
@@ -807,6 +1006,7 @@ async function generateAIVerdict(data) {
 
             if (aiVerdict) {
 
+<<<<<<< HEAD
                 /*
                  * AI report is displayed as
                  * plain text for safety.
@@ -822,13 +1022,31 @@ async function generateAIVerdict(data) {
 
             console.error(
                 "❌ AI report was not generated."
+=======
+                aiVerdict.innerHTML =
+                    result.ai_report
+                        .replace(
+                            /\n/g,
+                            "<br>"
+                        );
+
+            }
+
+        } else {
+
+            console.error(
+                "❌ AI REPORT NOT GENERATED"
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             );
 
 
             if (aiVerdict) {
 
                 aiVerdict.textContent =
+<<<<<<< HEAD
                     result.ai_report ||
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                     "AI Security Advisor is currently unavailable.";
 
             }
@@ -864,6 +1082,14 @@ document.addEventListener(
     "DOMContentLoaded",
     function () {
 
+<<<<<<< HEAD
+=======
+        console.log(
+            "🚀 Kavach Pro script loaded."
+        );
+
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         if (
             passwordInput &&
             passwordInput.value.trim() === ""
@@ -874,6 +1100,7 @@ document.addEventListener(
         }
 
     }
+<<<<<<< HEAD
 );
 // ========================================
 // LOAD SECURITY PULSE STATISTICS
@@ -1027,4 +1254,6 @@ document.addEventListener(
         loadSecurityPulse();
 
     }
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 );

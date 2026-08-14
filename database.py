@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ========================================
 # KAVACH PRO
 # MySQL Database
@@ -118,11 +119,69 @@ def save_result(
 # ========================================
 # TOTAL CHECKS
 # ========================================
+=======
+import sqlite3
+
+DATABASE = "kavach.db"
+
+
+def get_connection():
+    conn = sqlite3.connect(DATABASE)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def create_table():
+    conn = get_connection()
+
+    conn.execute("""
+   CREATE TABLE IF NOT EXISTS password_history (
+
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+    score INTEGER,
+
+    strength TEXT,
+
+    entropy REAL,
+
+    crack_time TEXT,
+
+    breached INTEGER,
+
+    grade TEXT,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+)
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+
+def save_result(score, strength, entropy, crack_time, breached, grade):
+
+    conn = get_connection()
+
+    conn.execute("""
+        INSERT INTO password_history
+        (score, strength, entropy, crack_time, breached, grade)
+        VALUES (?,?,?,?,?,?)
+    """, (score, strength, entropy, crack_time, int(breached), grade))
+
+    conn.commit()
+    conn.close()
+
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
 def total_checks():
 
     conn = get_connection()
 
+<<<<<<< HEAD
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -133,20 +192,29 @@ def total_checks():
     total = cursor.fetchone()[0]
 
     cursor.close()
+=======
+    total = conn.execute(
+        "SELECT COUNT(*) FROM password_history"
+    ).fetchone()[0]
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     conn.close()
 
     return total
 
 
+<<<<<<< HEAD
 # ========================================
 # STRONG PASSWORDS
 # ========================================
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 def strong_passwords():
 
     conn = get_connection()
 
+<<<<<<< HEAD
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -158,20 +226,31 @@ def strong_passwords():
     total = cursor.fetchone()[0]
 
     cursor.close()
+=======
+    total = conn.execute("""
+        SELECT COUNT(*)
+        FROM password_history
+        WHERE score >= 5
+    """).fetchone()[0]
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     conn.close()
 
     return total
 
 
+<<<<<<< HEAD
 # ========================================
 # MEDIUM PASSWORDS
 # ========================================
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 def medium_passwords():
 
     conn = get_connection()
 
+<<<<<<< HEAD
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -183,20 +262,31 @@ def medium_passwords():
     total = cursor.fetchone()[0]
 
     cursor.close()
+=======
+    total = conn.execute("""
+        SELECT COUNT(*)
+        FROM password_history
+        WHERE score = 4
+    """).fetchone()[0]
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     conn.close()
 
     return total
 
+<<<<<<< HEAD
 
 # ========================================
 # WEAK PASSWORDS
 # ========================================
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 def weak_passwords():
 
     conn = get_connection()
 
+<<<<<<< HEAD
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -208,20 +298,31 @@ def weak_passwords():
     total = cursor.fetchone()[0]
 
     cursor.close()
+=======
+    total = conn.execute("""
+        SELECT COUNT(*)
+        FROM password_history
+        WHERE score <= 3
+    """).fetchone()[0]
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     conn.close()
 
     return total
 
+<<<<<<< HEAD
 
 # ========================================
 # BREACHED PASSWORDS
 # ========================================
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 def breached_passwords():
 
     conn = get_connection()
 
+<<<<<<< HEAD
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -233,20 +334,31 @@ def breached_passwords():
     total = cursor.fetchone()[0]
 
     cursor.close()
+=======
+    total = conn.execute("""
+        SELECT COUNT(*)
+        FROM password_history
+        WHERE breached = 1
+    """).fetchone()[0]
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     conn.close()
 
     return total
 
 
+<<<<<<< HEAD
 # ========================================
 # AVERAGE ENTROPY
 # ========================================
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 def average_entropy():
 
     conn = get_connection()
 
+<<<<<<< HEAD
     cursor = conn.cursor()
 
     cursor.execute("""
@@ -264,3 +376,13 @@ def average_entropy():
         avg or 0,
         2
     )
+=======
+    avg = conn.execute("""
+        SELECT AVG(entropy)
+        FROM password_history
+    """).fetchone()[0]
+
+    conn.close()
+
+    return round(avg or 0, 2)
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7

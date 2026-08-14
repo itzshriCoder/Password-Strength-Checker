@@ -1,5 +1,9 @@
 # ========================================
+<<<<<<< HEAD
 # KAVACH PRO
+=======
+# KAVACH PRO / PASSWORDSHIELD PRO
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 # app.py
 # ========================================
 
@@ -27,11 +31,25 @@ app.secret_key = "kavach-pro-secret-key"
 
 
 # ========================================
+<<<<<<< HEAD
 # ENVIRONMENT VARIABLES
+=======
+# GEMINI CONFIGURATION
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 # ========================================
 
 load_dotenv()
 
+<<<<<<< HEAD
+=======
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+if GEMINI_API_KEY:
+    print("Gemini API key loaded successfully.")
+else:
+    print("WARNING: GEMINI_API_KEY not found.")
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
 # ========================================
 # PROJECT MODULES
@@ -41,7 +59,10 @@ from strength_checker import check_password_strength
 from entropy import calculate_entropy
 from crack_time import estimate_crack_time
 from breach_checker import check_breach
+<<<<<<< HEAD
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 from ai_advisor import generate_security_report
 
 from database import (
@@ -57,7 +78,11 @@ from database import (
 
 
 # ========================================
+<<<<<<< HEAD
 # DATABASE INITIALIZATION
+=======
+# DATABASE
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 # ========================================
 
 create_table()
@@ -105,16 +130,22 @@ def ai_advisor():
         )
     )
 
+<<<<<<< HEAD
     # Prevent browser caching of
     # previous AI reports.
 
     response.headers[
         "Cache-Control"
     ] = (
+=======
+    # Prevent old report from browser cache
+    response.headers["Cache-Control"] = (
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         "no-store, no-cache, "
         "must-revalidate, max-age=0"
     )
 
+<<<<<<< HEAD
     response.headers[
         "Pragma"
     ] = "no-cache"
@@ -122,6 +153,10 @@ def ai_advisor():
     response.headers[
         "Expires"
     ] = "0"
+=======
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     return response
 
@@ -135,6 +170,7 @@ def dashboard():
 
     return render_template(
         "dashboard.html",
+<<<<<<< HEAD
 
         total=total_checks(),
 
@@ -146,6 +182,13 @@ def dashboard():
 
         breached=breached_passwords(),
 
+=======
+        total=total_checks(),
+        strong=strong_passwords(),
+        medium=medium_passwords(),
+        weak=weak_passwords(),
+        breached=breached_passwords(),
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         entropy=average_entropy()
     )
 
@@ -195,6 +238,7 @@ def api_stats():
 
     return jsonify({
 
+<<<<<<< HEAD
         "total": total_checks(),
 
         "strong": strong_passwords(),
@@ -206,6 +250,25 @@ def api_stats():
         "breached": breached_passwords(),
 
         "entropy": average_entropy()
+=======
+        "total":
+            total_checks(),
+
+        "strong":
+            strong_passwords(),
+
+        "medium":
+            medium_passwords(),
+
+        "weak":
+            weak_passwords(),
+
+        "breached":
+            breached_passwords(),
+
+        "entropy":
+            average_entropy()
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
     })
 
@@ -259,11 +322,14 @@ def check():
 
         data = request.get_json()
 
+<<<<<<< HEAD
 
         # ========================================
         # VALIDATE REQUEST
         # ========================================
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         if not data:
 
             return jsonify({
@@ -286,6 +352,10 @@ def check():
 
         if password == "":
 
+<<<<<<< HEAD
+=======
+            # Clear previous AI report
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             session.pop(
                 "ai_report",
                 None
@@ -304,6 +374,7 @@ def check():
 
                 "entropy": 0,
 
+<<<<<<< HEAD
                 "crack_time": "--",
 
                 "breach": False,
@@ -314,6 +385,19 @@ def check():
 
                     "Please enter a password."
 
+=======
+                "crack_time":
+                    "--",
+
+                "breach":
+                    False,
+
+                "breach_count":
+                    0,
+
+                "suggestions": [
+                    "Please enter a password."
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
                 ]
 
             })
@@ -364,6 +448,7 @@ def check():
         if breached:
 
             suggestions.insert(
+<<<<<<< HEAD
 
                 0,
 
@@ -371,6 +456,12 @@ def check():
                 "in previous data breaches. "
                 "Change it immediately."
 
+=======
+                0,
+                "⚠ This password has appeared "
+                "in previous data breaches. "
+                "Change it immediately."
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             )
 
 
@@ -410,6 +501,7 @@ def check():
         security_index = {
 
             6: 100,
+<<<<<<< HEAD
 
             5: 90,
 
@@ -421,6 +513,13 @@ def check():
 
             1: 20,
 
+=======
+            5: 90,
+            4: 75,
+            3: 60,
+            2: 40,
+            1: 20,
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
             0: 0
 
         }.get(
@@ -434,6 +533,7 @@ def check():
         # ========================================
 
         save_result(
+<<<<<<< HEAD
 
             score,
 
@@ -447,11 +547,23 @@ def check():
 
             grade
 
+=======
+            score,
+            strength,
+            entropy,
+            crack_time,
+            breached,
+            grade
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         )
 
 
         # ========================================
+<<<<<<< HEAD
         # RETURN SECURITY RESULTS
+=======
+        # RETURN RESULT
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         # ========================================
 
         return jsonify({
@@ -499,7 +611,33 @@ def check():
 
 
 # ========================================
+<<<<<<< HEAD
 # AI SECURITY ADVISOR API
+=======
+# CURRENT AI REPORT API
+# ========================================
+
+@app.route(
+    "/api/current-ai-report"
+)
+def current_ai_report():
+
+    return jsonify({
+
+        "ai_report":
+            session.get(
+                "ai_report"
+            )
+
+    })
+
+
+# ========================================
+# AI SECURITY ADVISOR API
+#
+# IMPORTANT:
+# THIS ROUTE EXISTS ONLY ONCE
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 # ========================================
 
 @app.route(
@@ -514,12 +652,26 @@ def ai_advisor_api():
 
     try:
 
+<<<<<<< HEAD
         data = request.get_json()
 
 
         # ========================================
         # VALIDATE REQUEST
         # ========================================
+=======
+        # ========================================
+        # GET DATA FROM JAVASCRIPT
+        # ========================================
+
+        data = request.get_json()
+
+        print(
+            "AI DATA RECEIVED:",
+            data
+        )
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
         if not data:
 
@@ -534,6 +686,7 @@ def ai_advisor_api():
 
 
         # ========================================
+<<<<<<< HEAD
         # RECEIVE SECURITY ANALYSIS
         # ========================================
         #
@@ -543,6 +696,9 @@ def ai_advisor_api():
         # Only security-analysis results
         # are sent to Gemini.
         #
+=======
+        # GET ANALYSIS VALUES
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         # ========================================
 
         score = data.get(
@@ -577,10 +733,22 @@ def ai_advisor_api():
 
 
         # ========================================
+<<<<<<< HEAD
         # PREPARE ANALYSIS
         # ========================================
 
         analysis = {
+=======
+        # GENERATE GEMINI REPORT
+        # ========================================
+
+        print(
+            "Calling Gemini for AI Advisor..."
+        )
+
+
+        ai_report = generate_security_report({
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
             "score":
                 score,
@@ -600,6 +768,7 @@ def ai_advisor_api():
             "suggestions":
                 suggestions
 
+<<<<<<< HEAD
         }
 
 
@@ -622,22 +791,52 @@ def ai_advisor_api():
         print(
             "Gemini AI Security Advisor "
             "response received."
+=======
+        })
+
+
+        print(
+            "Gemini AI Advisor response received"
+        )
+
+
+        print(
+            "AI REPORT:",
+            ai_report
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         )
 
 
         # ========================================
+<<<<<<< HEAD
         # STORE REPORT IN SESSION
         # ========================================
 
         session[
             "ai_report"
         ] = ai_report
+=======
+        # SAVE NEW REPORT IN SESSION
+        # ========================================
+
+        session["ai_report"] = ai_report
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 
         session.modified = True
 
 
+<<<<<<< HEAD
         # ========================================
         # RETURN REPORT
+=======
+        print(
+            "NEW AI REPORT SAVED TO SESSION"
+        )
+
+
+        # ========================================
+        # SEND REPORT TO JAVASCRIPT
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         # ========================================
 
         return jsonify({
@@ -657,12 +856,16 @@ def ai_advisor_api():
             e
         )
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
         return jsonify({
 
             "success": False,
 
             "ai_report":
+<<<<<<< HEAD
                 "AI Security Advisor is "
                 "currently unavailable."
 
@@ -716,6 +919,13 @@ def security_stats():
         }), 500
         
         
+=======
+                "AI Security Advisor is currently unavailable."
+
+        }), 500
+
+
+>>>>>>> 190d231e31b36d3987a34c9ac1a71bfabbb71af7
 # ========================================
 # RUN FLASK
 # ========================================
