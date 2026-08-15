@@ -27,7 +27,7 @@ from breach_checker import check_breach
 app = Flask(__name__)
 app.secret_key = "kavach-pro-session-key"
 
-# Create the MySQL table when the application starts.
+# Create the SQLite table when the application starts.
 create_table()
 
 
@@ -90,11 +90,18 @@ def ai_advisor():
     ai_report = session.get("ai_report")
 
     response = make_response(
-        render_template("ai_advisor.html", ai_report=ai_report)
+        render_template(
+            "ai_advisor.html",
+            ai_report=ai_report
+        )
     )
-    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+
+    response.headers["Cache-Control"] = (
+        "no-store, no-cache, must-revalidate, max-age=0"
+    )
     response.headers["Pragma"] = "no-cache"
     response.headers["Expires"] = "0"
+
     return response
 
 
@@ -125,6 +132,7 @@ def api_stats():
 
 @app.route("/check", methods=["POST"])
 def check():
+
     data = request.get_json(silent=True) or {}
     password = str(data.get("password", ""))
 
@@ -139,29 +147,52 @@ def check():
             "breached": False,
             "breach": False,
             "breach_count": 0,
-            "suggestions": ["Please enter a password."],
+            "suggestions": [
+                "Please enter a password."
+            ],
         })
 
     try:
-        # Strength score is 0-6.
-        raw_score, strength, suggestions = check_password_strength(password)
 
-        # Entropy must be calculated first because crack_time.py
-        # expects entropy, not the password string.
+        # ----------------------------------------
+        # PASSWORD STRENGTH
+        # ----------------------------------------
+
+        raw_score, strength, suggestions = (
+            check_password_strength(password)
+        )
+
+        # ----------------------------------------
+        # ENTROPY
+        # ----------------------------------------
+
         entropy = calculate_entropy(password)
+
+        # ----------------------------------------
+        # CRACK TIME
+        # ----------------------------------------
+
         crack_time = estimate_crack_time(entropy)
+
+        # ----------------------------------------
+        # BREACH CHECK
+        # ----------------------------------------
 
         breached, breach_count = check_breach(password)
 
         if breached:
             suggestions = list(suggestions)
+
             suggestions.insert(
                 0,
-                "This password has appeared in a known data breach. Change it immediately.",
+                "This password has appeared in a known data breach. "
+                "Change it immediately.",
             )
 
-        # Convert the six-rule score into the 0-100 Security Index
-        # displayed by the checker.
+        # ----------------------------------------
+        # SECURITY INDEX
+        # ----------------------------------------
+
         security_index = {
             0: 0,
             1: 20,
@@ -171,6 +202,10 @@ def check():
             5: 90,
             6: 100,
         }.get(int(raw_score), 0)
+
+        # ----------------------------------------
+        # SECURITY GRADE
+        # ----------------------------------------
 
         grade = {
             6: "A+",
@@ -182,8 +217,10 @@ def check():
             0: "F",
         }.get(int(raw_score), "F")
 
-        # Store the original 0-6 score so dashboard classification
-        # remains consistent.
+        # ----------------------------------------
+        # SAVE RESULT TO SQLITE
+        # ----------------------------------------
+
         save_result(
             score=int(raw_score),
             strength=strength,
@@ -192,6 +229,10 @@ def check():
             breached=breached,
             grade=grade,
         )
+
+        # ----------------------------------------
+        # RESPONSE
+        # ----------------------------------------
 
         return jsonify({
             "score": security_index,
@@ -207,8 +248,14 @@ def check():
         })
 
     except Exception as error:
-        app.logger.exception("Password analysis failed")
-        return jsonify({"error": str(error)}), 500
+
+        app.logger.exception(
+            "Password analysis failed"
+        )
+
+        return jsonify({
+            "error": str(error)
+        }), 500
 
 
 # ========================================
@@ -217,8 +264,10 @@ def check():
 
 @app.route("/api/clear-ai-report", methods=["POST"])
 def clear_ai_report():
+
     session.pop("ai_report", None)
     session.modified = True
+
     return jsonify({
         "success": True,
         "message": "Previous AI report cleared.",
@@ -227,30 +276,67 @@ def clear_ai_report():
 
 @app.route("/api/ai-advisor", methods=["POST"])
 def api_ai_advisor():
+
     data = request.get_json(silent=True) or {}
 
-    # Never accept or send the actual password to the AI service.
+    # Never accept or send the actual password
+    # to the AI service.
     analysis = {
         "score": data.get("score", 0),
-        "strength": data.get("strength", "Unknown"),
-        "entropy": data.get("entropy", 0),
-        "crack_time": data.get("crack_time", "--"),
-        "breach": data.get("breach", data.get("breached", False)),
-        "suggestions": data.get("suggestions", []),
+        "strength": data.get(
+            "strength",
+            "Unknown"
+        ),
+        "entropy": data.get(
+            "entropy",
+            0
+        ),
+        "crack_time": data.get(
+            "crack_time",
+            "--"
+        ),
+        "breach": data.get(
+            "breach",
+            data.get(
+                "breached",
+                False
+            )
+        ),
+        "suggestions": data.get(
+            "suggestions",
+            []
+        ),
     }
 
     try:
-        from ai_advisor import generate_security_report
 
-        report = generate_security_report(analysis)
+        from ai_advisor import (
+            generate_security_report
+        )
 
-        # ai_advisor.py returns safe HTML for its dedicated page.
-        # The checker displays plain text, so remove HTML tags here.
-        plain_report = re.sub(r"<[^>]+>", " ", str(report))
-        plain_report = re.sub(r"\s+", " ", plain_report).strip()
+        report = generate_security_report(
+            analysis
+        )
+
+        # Remove HTML tags before sending
+        # plain text to the checker.
+        plain_report = re.sub(
+            r"<[^>]+>",
+            " ",
+            str(report)
+        )
+
+        plain_report = re.sub(
+            r"\s+",
+            " ",
+            plain_report
+        ).strip()
 
         if not plain_report:
-            raise RuntimeError("AI Security Advisor returned an empty report.")
+            raise RuntimeError(
+                "AI Security Advisor returned "
+                "an empty report."
+            )
 
         session["ai_report"] = str(report)
         session.modified = True
@@ -261,10 +347,19 @@ def api_ai_advisor():
         })
 
     except Exception as error:
-        app.logger.warning("AI Advisor unavailable: %s", error)
+
+        app.logger.warning(
+            "AI Advisor unavailable: %s",
+            error
+        )
+
         return jsonify({
             "success": False,
-            "ai_report": "AI Security Advisor is currently unavailable. You can still use the password analysis and dashboard.",
+            "ai_report": (
+                "AI Security Advisor is currently "
+                "unavailable. You can still use "
+                "the password analysis and dashboard."
+            ),
         }), 200
 
 
